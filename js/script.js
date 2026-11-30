@@ -482,6 +482,25 @@ const HISTORY_PHASES = {
     ],
     note: '당시 분양가 2층 4.62억~ / 3층 4.91억~ / 4층 일반형 5.37억~ / 4층 복층형 6.85억~.',
   },
+  6: {
+    tag: '6차 · 2026 · 애월읍 하귀2리', title: '모델하우스, 그리고 태양광',
+    photo: 'images/history-6cha-sample.jpg',
+    specs: [['공급/전용', '84A 전용 84.8㎡ · 84B 전용 84.4㎡'], ['세대수', '20세대 · 101·102동 + 근생 4실'], ['일정', '2026.11 모델하우스 오픈 · 2027.7 입주 예정']],
+    gallery: [
+      ['images/history-modal-6cha-living.jpg', '거실'],
+      ['images/history-modal-6cha-kitchen.jpg', '주방'],
+      ['images/history-modal-6cha-dining.jpg', '다이닝룸'],
+      ['images/history-modal-6cha-master.jpg', '안방'],
+    ],
+    feat: [
+      '전세대 <b>태양광 2.93kW</b> — 옥탑 구조물 형태로 설치',
+      '<b>전세대 스프링클러</b> 설치로 화재 초기 진압',
+      '아일랜드 주방 <b>세라믹 상판</b>, 다이닝에서 다용도실로 이어지는 <b>히든 슬라이딩도어</b>',
+      '지상 1층 <b>펫플레이그라운드</b>, 근생 104호 <b>마크힐센터</b>(피트니스 · 요가&amp;스트레칭존)',
+      '실질 주차 43대(세대당 2.1대), 지상 <b>EV 전기차 충전</b> 주차구획',
+    ],
+    note: '분양가는 동·층·조망에 따라 달라 전화 상담으로 안내해 드립니다.',
+  },
 };
 
 const hmOverlay = document.getElementById('hmOverlay');

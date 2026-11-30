@@ -260,7 +260,7 @@ test('history timeline pairs each phase with its real year, place, and photo', (
     'images/history-3cha.jpg',
     'images/history-4cha.jpg',
     'images/history-5cha-penthouse.jpg',
-    'images/6cha-pet-ground-01.jpg',
+    'images/history-6cha-sample.jpg',
   ]) {
     assert.ok(historyBlock.includes(`src="${img}"`), `expected ${img} in the history timeline`);
   }
@@ -429,22 +429,22 @@ test('location chapter states the real education/living/view facts with full det
   assert.ok(locationBlock.match(/<iframe[^>]*src="https:\/\/maps\.google\.com/), 'expected a Google Maps iframe');
 });
 
-test('gallery chapter has a bento row per phase (1-5차) plus the existing 6차 group, and labels 6차 as pre-construction', () => {
+test('gallery chapter has a bento row per phase (1-6차) plus the existing 6차 construction group', () => {
   const galleryBlock = html.match(/<section class="chapter" id="gallery"[\s\S]*?<\/section>/)[0];
-  for (const phase of ['1차', '2차', '3차', '4차', '5차']) {
+  for (const phase of ['1차', '2차', '3차', '4차', '5차', '6차']) {
     assert.ok(galleryBlock.includes(`<b>${phase}</b>`), `missing bg-head label for ${phase}`);
   }
   assert.ok(galleryBlock.includes('6차 · 애월읍 하귀2리 · 공사중'));
-  assert.ok(galleryBlock.includes('공사중으로 실제 인테리어 사진이 아직 없습니다'));
+  assert.ok(galleryBlock.includes('6차 인테리어 사진은 모델하우스 실사진'));
 });
 
-test('gallery bento has exactly 70 real photos (14 per phase, 1-5차) with cursor-driven auto-scroll and a click-to-enlarge modal', () => {
+test('gallery bento has exactly 84 real photos (14 per phase, 1-6차) with cursor-driven auto-scroll and a click-to-enlarge modal', () => {
   const galleryBlock = html.match(/<section class="chapter" id="gallery"[\s\S]*?<\/section>/)[0];
 
   const phaseBlocks = [...galleryBlock.matchAll(/<div class="bg-phase">[\s\S]*?<\/div>\s*<div class="bg-track">/g)];
-  assert.equal(phaseBlocks.length, 5, 'expected exactly 5 .bg-phase rows (1~5차)');
+  assert.equal(phaseBlocks.length, 6, 'expected exactly 6 .bg-phase rows (1~6차)');
 
-  for (let n = 1; n <= 5; n++) {
+  for (let n = 1; n <= 6; n++) {
     const cells = [...galleryBlock.matchAll(new RegExp(`images/gallery-bento-${n}cha-\\d{2}\\.jpg`, 'g'))];
     assert.equal(cells.length, 14, `expected 14 photos for phase ${n}, got ${cells.length}`);
   }
@@ -584,12 +584,12 @@ test('premium reference-image note is bold with a highlighted key phrase', () =>
   assert.ok(premiumBlock.includes('<p class="acc-note">* 이해를 돕기 위한 <span class="acc-note-hl">참고용 이미지</span>입니다.</p>'));
 });
 
-test('history timeline: exactly the 1~5차 cards are clickable (data-phase), 6차 is not', () => {
+test('history timeline: the 1~6차 cards are clickable (data-phase)', () => {
   const historyBlock = html.match(/<section class="chapter" id="history"[\s\S]*?<\/section>/)[0];
   const phased = [...historyBlock.matchAll(/data-phase="(\d)"/g)].map((m) => m[1]);
-  assert.deepEqual(phased, ['1', '2', '3', '4', '5'], 'only phases 1-5 should carry data-phase');
+  assert.deepEqual(phased, ['1', '2', '3', '4', '5', '6'], 'phases 1-6 should carry data-phase');
   const sixthItem = historyBlock.match(/<article class="htl-item htl-item-now"[\s\S]*?<\/article>/)[0];
-  assert.ok(!sixthItem.includes('data-phase'), '6차 card must not open the modal — it already has its own CTA');
+  assert.ok(sixthItem.includes('data-phase="6"'), '6차 card opens the modal like the others');
   assert.ok(sixthItem.includes('6차 자세히 보기'));
 });
 
@@ -604,11 +604,11 @@ test('history modal overlay markup exists with all required elements', () => {
 test('history modal data (js/script.js) covers phases 1-5 with a 4-photo gallery each, and phase 3 discloses reusing phase 2 photos', () => {
   const js = readFileSync('js/script.js', 'utf8');
   const phasesBlock = js.match(/const HISTORY_PHASES = \{[\s\S]*?\n\};/)[0];
-  for (const n of [1, 2, 3, 4, 5]) {
+  for (const n of [1, 2, 3, 4, 5, 6]) {
     assert.ok(phasesBlock.includes(`  ${n}: {`), `expected HISTORY_PHASES[${n}]`);
   }
   const galleryImages = [...phasesBlock.matchAll(/images\/history-modal-(\dcha)-(living|kitchen|dining|master)\.jpg/g)];
-  assert.equal(galleryImages.length, 20, 'expected 4 gallery photos referenced across 5 phase entries (3차 reuses 2차 files)');
+  assert.equal(galleryImages.length, 24, 'expected 4 gallery photos referenced across 6 phase entries (3차 reuses 2차 files)');
   assert.ok(phasesBlock.includes('galleryNote'), 'phase 3 should disclose that it reuses phase 2 photos');
 });
 
