@@ -564,11 +564,11 @@ test('premium section has 6 accordion panels with real photos and history-accura
 
   for (const img of [
     'images/premium-01-solar.jpg',
-    'images/premium-02-kitchen.jpg',
-    'images/premium-03-door.jpg',
-    'images/premium-04-sprinkler.jpg',
+    'images/premium-6cha-02-island.jpg',
+    'images/premium-6cha-03-slidingdoor.jpg',
+    'images/premium-6cha-04-sprinkler.jpg',
     'images/6cha-center-04.jpg',
-    'images/premium-06-bath.jpg',
+    'images/premium-6cha-06-bath.jpg',
   ]) {
     assert.ok(premiumBlock.includes(`src="${img}"`), `expected ${img} in the premium accordion`);
   }

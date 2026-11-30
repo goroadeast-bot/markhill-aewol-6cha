@@ -956,7 +956,7 @@ main#pageContent { padding-top: 60px; }
 .bg-wrap { margin: 36px 0 8px; }
 .bg-phase { margin-bottom: 30px; }
 .bg-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; }
-.bg-head b { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 22px; color: var(--ink); letter-spacing: 0.02em; }
+.bg-head b { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 22px; color: var(--ink); letter-spacing: 0.02em; white-space: nowrap; flex-shrink: 0; }
 .bg-head span { font-size: 13px; color: var(--ink-subtle); }
 .bg-head i { font-style: normal; margin-left: auto; font-size: 11.5px; color: var(--accent); font-weight: 700; }
 
