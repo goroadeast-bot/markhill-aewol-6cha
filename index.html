@@ -10,6 +10,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<style id="visit-analytics-styles">
+  #visit-analytics-prompt{position:fixed;z-index:50;left:1rem;bottom:1rem;box-sizing:border-box;width:min(24rem,calc(100vw - 2rem));padding:1rem;border:1px solid #b8c5ce;border-radius:12px;background:#fff;color:#1b2632;box-shadow:0 4px 22px #1726342b;font:14px/1.5 system-ui,sans-serif}
+  #visit-analytics-prompt[hidden]{display:none}
+  #visit-analytics-prompt p{margin:.4rem 0 .8rem}
+  #visit-analytics-prompt a{color:#244e70;text-decoration:underline}
+  #visit-analytics-prompt button{margin:0 .35rem .2rem 0;padding:.35rem .75rem;border:1px solid #244e70;border-radius:6px;background:white;color:#244e70;font:inherit;cursor:pointer}
+  #visit-analytics-prompt [data-allow]{background:#244e70;color:white}
+  #visit-analytics-settings{display:block;margin:.5rem auto 0;padding:.3rem .5rem;color:inherit;background:transparent;border:0;font:inherit;text-decoration:underline;cursor:pointer}
+  @media(max-width:600px){#visit-analytics-prompt{bottom:4.5rem}}
+</style>
 </head>
 <body>
 
@@ -948,6 +958,7 @@
     <p class="footer-detail">사무소 제주시 노형3길 21-1 2층</p>
     <p class="footer-legal">본 페이지의 분양 정보는 2026.06.22 기준 분양안내자료를 근거로 하며, 사업 진행 과정에서 변동될 수 있습니다.</p>
   </div>
+  <button type="button" id="visit-analytics-settings">방문 통계 설정</button>
 </footer>
 
 <div class="phone-modal" id="phoneModal" aria-hidden="true">
@@ -1021,5 +1032,59 @@
 
 
 <script type="module" src="js/script.js"></script>
+<aside id="visit-analytics-prompt" aria-labelledby="visit-analytics-title" hidden>
+  <strong id="visit-analytics-title">방문 통계 설정</strong>
+  <p>사이트 개선을 위해, 허용한 경우에만 Google 애널리틱스 쿠키로 방문 수와 유입 경로를 집계합니다. 광고 개인화에는 사용하지 않습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 사용 안내</a></p>
+  <button type="button" data-allow>허용</button><button type="button" data-deny>허용 안 함</button>
+</aside>
+<script>
+(() => {
+  const id = 'G-MFYMDZ07MJ', host = 'xn--hz2b272by6e.com', key = 'aseung-basic-analytics-v1';
+  if (location.hostname !== host) return;
+  const box = document.getElementById('visit-analytics-prompt');
+  const settings = document.getElementById('visit-analytics-settings');
+  const allow = box.querySelector('[data-allow]'), deny = box.querySelector('[data-deny]');
+  let started = false;
+  function preference() { try { return localStorage.getItem(key); } catch (_) { return null; } }
+  function save(value) { try { localStorage.setItem(key, value); } catch (_) {} }
+  function start() {
+    window['ga-disable-' + id] = false;
+    if (started) return;
+    started = true;
+    const destination = new URL(location.pathname, location.origin);
+    const query = new URLSearchParams(location.search);
+    for (const name of ['utm_source','utm_medium','utm_campaign']) {
+      const value = query.get(name);
+      if (value && /^[A-Za-z0-9_.-]{1,80}$/.test(value)) destination.searchParams.set(name, value);
+    }
+    let referrer = '';
+    try { const r = new URL(document.referrer); if (['https:', 'http:'].includes(r.protocol)) referrer = r.origin + '/'; } catch (_) {}
+    window.dataLayer = window.dataLayer || [];
+    function tag() { window.dataLayer.push(arguments); }
+    tag('consent', 'default', { analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' });
+    tag('js', new Date());
+    tag('config', id, { page_location:destination.href, page_referrer:referrer, allow_google_signals:false, allow_ad_personalization_signals:false, cookie_domain:host, cookie_expires:7776000, cookie_update:false });
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'strict-origin-when-cross-origin';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
+  }
+  function stop() {
+    window['ga-disable-' + id] = true;
+    for (const name of ['_ga', '_ga_' + id.slice(2)]) {
+      document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+      document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + host + '; Secure; SameSite=Lax';
+    }
+  }
+  settings.addEventListener('click', () => { box.hidden = false; allow.focus(); });
+  allow.addEventListener('click', () => { save('allow'); start(); box.hidden = true; settings.focus({preventScroll:true}); });
+  deny.addEventListener('click', () => { save('deny'); stop(); box.hidden = true; settings.focus({preventScroll:true}); if (started) location.reload(); });
+  const saved = preference();
+  if (saved === 'allow') start();
+  else if (saved === 'deny') stop();
+  else box.hidden = false;
+})();
+</script>
 </body>
 </html>
